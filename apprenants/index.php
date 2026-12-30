@@ -1,0 +1,116 @@
+<?php
+require __DIR__ . "/../config/database.php";
+include __DIR__ . "/../includes/functions.php";
+
+$id = 0;
+
+$apprenants = $pdo->query(
+    'SELECT apprenants.id, apprenants.prenom, apprenants.nom, apprenants.email, apprenants.classe FROM apprenants
+    ORDER BY apprenants.prenom'
+)->fetchAll();
+
+// $categories = ['front' => 'Front-End', 'back' => 'Back-End', 'bdd' => 'Base de données', 'outils' => 'Outils', 'soft_skills' => 'Soft skills'];
+// $difficulte = [1 => 'Facile', 2 => 'Moyen', 3 => 'Difficile'];
+
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprenants · VeilleHub</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- Barre de navigation -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
+        <nav class="nav">
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+<!-- Titre de la page -->
+<div class="page-head">
+    <div>
+        <h1>Apprenants</h1>
+        <p class="subtitle">Les apprenants de la classe.</p>
+    </div>
+    <a class="btn" href="../apprenants/create.php">+ Ajouter un apprenant</a>
+</div>
+
+<!-- Message de succès -->
+<div class="alert alert-success">L'apprenant a bien été enregistré.</div>
+
+<!-- Tableau des apprenants -->
+<section class="card table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Classe</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if(count($apprenants) === 0): ?>
+                <tr><td colspan="4" class="empty">Aucun apprenant pour le moment.</td></tr>
+            <?php endif; ?>
+
+            <?php foreach($apprenants as $apprenant): ?>
+            <tr>
+                <td><?= e($apprenant['nom']) ?></td>
+                <td><?= e($apprenant['prenom']) ?></td>
+                <td><?= e($apprenant['email']) ?></td>
+                <td><span class="badge"><?= e($apprenant['classe']) ?></span></td>
+                <td class="actions">
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=<?= e($apprenant['id']) ?>">Modifier</a>
+                    <form method="post" action="delete.php">
+                        <input type="hidden" name="id" value="<?= e($apprenant['id']) ?>">
+                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+            <!-- <tr>
+                <td>Idrissi</td>
+                <td>Salma</td>
+                <td>salma.idrissi@example.com</td>
+                <td><span class="badge">A1</span></td>
+                <td class="actions">
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=1">Modifier</a>
+                    <form method="post" action="delete.php">
+                        <input type="hidden" name="id" value="1">
+                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr> -->
+            <!-- <tr>
+                <td>Amrani</td>
+                <td>Yassine</td>
+                <td>yassine.amrani@example.com</td>
+                <td><span class="badge">A1</span></td>
+                <td class="actions">
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=2">Modifier</a>
+                    <form method="post" action="delete.php">
+                        <input type="hidden" name="id" value="2">
+                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr> -->
+        </tbody>
+    </table>
+</section>
+
+</main>
+<!-- Pied de page -->
+<footer class="footer">VeilleHub · gestion des veilles de la classe</footer>
+</body>
+</html>
