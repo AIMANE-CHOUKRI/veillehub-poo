@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . "/../config/database.php";
+$pdo = (new Database())->connecter();
 include __DIR__ . "/../includes/functions.php";
+
 
 $id = 0;
 

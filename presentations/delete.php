@@ -1,6 +1,7 @@
 <?php 
 
 require __DIR__ . '/../config/database.php';
+$pdo = (new Database())->connecter();
 
 $requeteDelete = $pdo->prepare('DELETE FROM presentations WHERE id = ?');
 
