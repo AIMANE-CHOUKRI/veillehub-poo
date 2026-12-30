@@ -3,6 +3,10 @@ require __DIR__ . "/../config/database.php";
 $pdo = (new Database())->connecter();
 include __DIR__ . "/../includes/functions.php";
 
+require __DIR__ . "/../src/Entity/User.php";
+require __DIR__ . "/../src/Entity/Formateur.php";
+require __DIR__ . "/../src/Entity/Apprenant.php";
+
 
 $id = 0;
 
