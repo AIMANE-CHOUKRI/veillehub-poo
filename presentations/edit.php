@@ -52,18 +52,7 @@ $formateur=$pdo->query("SELECT id,nom,prenom FROM formateurs ORDER BY id")->fetc
 </head>
 <body>
 <!-- Barre de navigation -->
-<header class="topbar">
-    <div class="topbar-inner">
-        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
-        <nav class="nav">
-            <a href="../index.php">Statistiques</a>
-            <a href="../sujets/index.php">Sujets</a>
-            <a href="../apprenants/index.php">Apprenants</a>
-            <a href="../presentations/index.php">Présentations</a>
-        </nav>
-    </div>
-</header>
-<main class="container">
+<?php include __DIR__ . "/../includes/header.php"; ?>
 <!-- Titre de la page -->
 <div class="page-head">
     <div>
@@ -121,6 +110,6 @@ $formateur=$pdo->query("SELECT id,nom,prenom FROM formateurs ORDER BY id")->fetc
 
 </main>
 <!-- Pied de page -->
-<footer class="footer">VeilleHub · gestion des veilles de la classe</footer>
+<?php include __DIR__ . "/../includes/footer.php"; ?>
 </body>
 </html>

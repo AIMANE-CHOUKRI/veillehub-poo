@@ -1,0 +1,1 @@
+<footer class="footer">VeilleHub · gestion des veilles de la classe</footer>
